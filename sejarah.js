@@ -8,7 +8,13 @@ f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:
 const tutup=()=>{f.remove();document.body.style.overflow='';removeEventListener('hashchange',tutup)};
 f.onload=()=>{const k=f.contentDocument.querySelector('a[href^="index.html"]');if(k)k.onclick=e=>{e.preventDefault();tutup()}};
 addEventListener('hashchange',tutup);document.body.style.overflow='hidden';document.body.append(f)}
-function pasang(){if(location.hash!='#arsip')return;
+function pasang(){
+// Menu Panduan: kartu Typewriter No. 04 membuka panduan lengkap
+if(location.hash=='#panduan'){const k=main.querySelector('article');
+if(k&&!k.querySelector('.lanjut')){const url=()=>'panduan.html'+(document.documentElement.dataset.mode=='malam'?'?mode=malam':'');
+const a=document.createElement('a');a.className='lanjut';a.href='panduan.html';a.textContent='Buka panduan lengkap →';
+a.style.cssText='display:inline-block;border:1px solid var(--line);padding:6px 14px;margin:0 0 12px;text-decoration:none';
+k.style.cursor='pointer';k.onclick=e=>{e.preventDefault();buka(url())};k.append(a)}return}if(location.hash!='#arsip')return;
 // Kotak tambahan: Republik Adlerstein, diletakkan sebelum Delapan provinsi
 const semua=[...main.querySelectorAll('details')],cari=t=>semua.find(d=>slug(d.querySelector('summary').textContent)==t);
 const prov=cari('delapan-provinsi-adlerstein');
